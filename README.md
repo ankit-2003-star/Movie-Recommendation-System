@@ -1,54 +1,94 @@
 # 🎬 Hybrid Movie Recommendation System
 
-A movie recommendation system that suggests movies based on user ratings and genres, combining **collaborative filtering** and **content-based filtering** into a single hybrid model.
+A movie recommendation system built using a hybrid approach that combines collaborative filtering and content-based filtering to generate personalized movie recommendations.
 
-## Overview
+---
 
-- **Content-based filtering** — TF-IDF over movie genres + cosine similarity, to find movies similar in content to what a user already likes.
-- **Collaborative filtering** — matrix factorization (SVD) over the user–item rating matrix, to find rating patterns shared across users.
-- **Hybrid scoring** — a tunable weighted blend (`alpha`) of both signals, so the system can lean more on collaborative signal for active users and more on content similarity for new/sparse users (cold start).
+## Features
+
+- Hybrid recommendation model
+- Content-based filtering using TF-IDF and cosine similarity
+- Collaborative filtering using SVD
+- Personalized movie recommendations
+- Model saving for reuse
+
+---
 
 ## Project Structure
 
-```
+```text
 movie_recommender_project/
 ├── data/
-│   ├── movies.csv          # movieId, title, genres, year
-│   ├── ratings.csv         # userId, movieId, rating
-│   └── eda_summary.png     # saved EDA chart
 ├── models/
-│   └── movie_recommender.pkl   # saved TF-IDF vectorizer, similarity matrix, SVD model, predicted ratings
-├── Movie_Recommendation_System.ipynb   # main notebook (data → EDA → models → hybrid → save → evaluate → demo)
+├── Movie_Recommendation_System.ipynb
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
-## Setup
+---
+
+## Installation
 
 ```bash
+git clone <repository-url>
+cd <repository-folder>
+
 python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+```
+
+Activate the virtual environment.
+
+**Windows**
+
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS**
+
+```bash
+source venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
+
+---
+
+## Run
+
+```bash
 jupyter notebook Movie_Recommendation_System.ipynb
 ```
 
-## How it works
+Run all cells from top to bottom.
 
-1. **Data** — `data/movies.csv` and `data/ratings.csv` are generated automatically on first run (synthetic dataset) if not already present, then reused on subsequent runs. Drop in your own dataset (e.g. MovieLens) with matching column names to use real data instead.
-2. **Content-based model** — genres are vectorized with TF-IDF; cosine similarity between movies drives recommendations similar to a user's rated catalog.
-3. **Collaborative model** — the user–item rating matrix is factorized with truncated SVD to predict ratings for unseen movies.
-4. **Hybrid** — `hybrid_score = alpha * collaborative_score + (1 - alpha) * content_score`.
-5. **Model persistence** — the fitted vectorizer, similarity matrix, SVD model, and predicted rating matrix are pickled to `models/movie_recommender.pkl` so recommendations can be served without retraining.
-6. **Evaluation** — RMSE (vs. a global-mean baseline) for the collaborative component, and Precision@5 for the hybrid recommendation ranking.
+---
 
-## Usage
+## Workflow
 
-Open the notebook and run all cells top to bottom. In the last section, set `USER_ID` and `ALPHA` to get personalized top-N recommendations for any user.
+1. Load movie and ratings data.
+2. Build the content-based model.
+3. Train the collaborative filtering model.
+4. Combine both models using hybrid scoring.
+5. Save the trained model.
+6. Generate personalized recommendations.
 
-## Next Steps
+---
 
-- Swap in a real ratings dataset (e.g. MovieLens).
-- Add richer content features (director, cast, plot keywords).
-- Try alternative CF backends (`surprise` SVD/SVD++, neural matrix factorization).
-- Wrap `models/movie_recommender.pkl` in a small API/app for live serving.
+## Future Improvements
+
+- Use a larger dataset such as MovieLens.
+- Include additional movie features.
+- Experiment with different recommendation algorithms.
+- Deploy the model as a web application.
+
+---
+
+## License
+
+This project is intended for educational purposes.

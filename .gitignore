@@ -14,3 +14,5 @@ Thumbs.db
 
 # Model artifacts (uncomment to keep large checkpoints out of git)
 # models/*.pkl
+
+oldreadme.txt
